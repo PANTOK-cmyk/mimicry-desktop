@@ -1,0 +1,374 @@
+/*
+This file is part of Mimicry,
+a Telegram Desktop modification.
+*/
+using "ui/basic.style";
+using "ui/widgets/widgets.style";
+using "chat_helpers/chat_helpers.style";
+
+// -- Header title --
+mimicryTitle: FlatLabel(defaultFlatLabel) {
+	style: TextStyle(defaultTextStyle) {
+		font: font(13px semibold);
+	}
+	textFg: windowFg;
+}
+
+mimicryTitleEdit: InputField(defaultInputField) {
+	textBg: transparent;
+	textFg: windowFg;
+	textMargins: margins(0px, 0px, 0px, 0px);
+
+	placeholderFg: placeholderFg;
+	placeholderFgActive: placeholderFgActive;
+	placeholderScale: 0.;
+
+	border: 0px;
+	borderActive: 0px;
+
+	heightMin: 20px;
+
+	style: TextStyle(defaultTextStyle) {
+		font: font(13px semibold);
+	}
+}
+
+// -- Menu (hamburger) button --
+mimicryMenuButton: IconButton {
+	width: 28px;
+	height: 28px;
+
+	icon: icon {{ "mimicry/menu_hamburger", windowSubTextFg }};
+	iconOver: icon {{ "mimicry/menu_hamburger", windowFg }};
+
+	iconPosition: point(5px, 5px);
+
+	rippleAreaPosition: point(0px, 0px);
+	rippleAreaSize: 28px;
+	ripple: RippleAnimation(defaultRippleAnimation) {
+		color: windowBgRipple;
+	}
+}
+
+// -- New Chat button (plus icon) --
+mimicryNewChatButton: IconButton {
+	width: 28px;
+	height: 28px;
+
+	icon: icon {{ "mimicry/panel_plus", windowFg }};
+	iconOver: icon {{ "mimicry/panel_plus", windowFg }};
+
+	iconPosition: point(5px, 5px);
+
+	rippleAreaPosition: point(0px, 0px);
+	rippleAreaSize: 28px;
+	ripple: RippleAnimation(defaultRippleAnimation) {
+		color: windowBgRipple;
+	}
+}
+
+// -- Panel search field (needs visible text/placeholder on panel bg) --
+mimicryPanelSearchField: InputField(defaultMultiSelectSearchField) {
+	textFg: windowFg;
+	placeholderFg: windowBoldFg;
+	placeholderFgActive: windowBoldFg;
+}
+
+// -- Input field (inside unified compose area) --
+mimicryInputStyle: TextStyle(defaultTextStyle) {
+	font: font(13px);
+}
+
+mimicryInputMaxHeight: 154px;
+
+mimicryInput: InputField(defaultInputField) {
+	textBg: historyComposeAreaBg;
+	textFg: windowFg;
+	textMargins: margins(8px, 8px, 8px, 8px);
+	placeholderFg: windowSubTextFg;
+	placeholderFgActive: windowActiveTextFg;
+	placeholderFgError: attentionButtonFg;
+	placeholderMargins: margins(2px, 0px, 2px, 0px);
+	placeholderScale: 0.;
+	placeholderFont: font(13px);
+	heightMin: 40px;
+	heightMax: 154px;
+	border: 0px;
+	borderActive: 0px;
+	borderFg: mimicrySeparatorFg;
+	borderFgActive: activeLineFg;
+	borderFgError: activeLineFgError;
+	borderRadius: 0px;
+	style: mimicryInputStyle;
+	duration: 150;
+}
+
+mimicryInputBarRadius: 8px;
+mimicryInputBarPadding: 8px;
+
+// -- Sidebar send (Cursor: light circle with arrow cutout) --
+mimicrySendIcon: IconButton(historyAttach) {
+	width: 28px;
+	height: 28px;
+	icon: icon {{ "mimicry/input_send_up", historyComposeAreaFg }};
+	iconOver: icon {{ "mimicry/input_send_up", historyComposeAreaFg }};
+	rippleAreaPosition: point(4px, 0px);
+	rippleAreaSize: 28px;
+	ripple: defaultRippleAnimationBgOver;
+}
+
+mimicryStopIcon: IconButton(mimicrySendIcon) {
+	icon: icon {{ "mimicry/input_stop", historyComposeAreaFg }};
+	iconOver: icon {{ "mimicry/input_stop", historyComposeAreaFg }};
+}
+
+
+// -- Generate toggle in main chat (neutral AI sparkles) --
+mimicryGenerateToggle: IconButton(historyAttach) {
+	icon: icon {{ "menu/ai_sparkle", windowSubTextFg }};
+	iconOver: icon {{ "menu/ai_sparkle", menuIconFgOver }};
+}
+
+// -- Model selector label (inside input row, with arrow) --
+mimicryModelLabel: FlatLabel(defaultFlatLabel) {
+	style: TextStyle(defaultTextStyle) {
+		font: font(11px);
+	}
+	textFg: windowSubTextFg;
+}
+
+// -- Model selector dropdown (unclipped chevron) --
+mimicryModelArrow: IconButton {
+	width: 24px;
+	height: 24px;
+	iconPosition: point(0px, 0px);
+	icon: icon {{ "mimicry/dropdown_chevron", windowSubTextFg }};
+	iconOver: icon {{ "mimicry/dropdown_chevron", windowActiveTextFg }};
+	rippleAreaSize: 0px;
+}
+
+// -- Model menus (picker + per-model knobs) --
+// Slightly tighter type and roomier rows than stock menus; rounded outer
+// layer with the default panel shadow so the popup separates from the log.
+mimicryMenu: Menu(defaultMenu) {
+	itemStyle: TextStyle(defaultTextStyle) {
+		font: font(12px);
+	}
+	itemPadding: margins(13px, 7px, 13px, 7px);
+	widthMin: 190px;
+	widthMax: 320px;
+}
+mimicryPopupMenu: PopupMenu(defaultPopupMenu) {
+	scrollPadding: margins(0px, 6px, 0px, 6px);
+	menu: mimicryMenu;
+	radius: 10px;
+}
+mimicryMenuSectionFont: font(10px semibold);
+mimicryMenuEditFont: font(12px semibold);
+mimicryMenuSubFont: font(11px);
+
+// -- Context usage meter ("61.1% · 122.2K / 200K"), right of the input row --
+mimicryContextMeter: FlatLabel(defaultFlatLabel) {
+	style: TextStyle(defaultTextStyle) {
+		font: font(10px);
+	}
+	textFg: windowSubTextFg;
+}
+
+mimicryThoughtChevronCollapsed: icon {{ "mimicry/thought_chevron_right", windowSubTextFg }};
+mimicryThoughtChevronExpanded: icon {{ "mimicry/thought_chevron_down", windowSubTextFg }};
+
+mimicryThoughtChevron: IconButton {
+	width: 12px;
+	height: 12px;
+	iconPosition: point(0px, 0px);
+	icon: icon {{ "mimicry/thought_chevron_right", windowSubTextFg }};
+	iconOver: icon {{ "mimicry/thought_chevron_right", windowSubTextFg }};
+	rippleAreaSize: 0px;
+}
+
+// Hover-only 3-dot menu in the corner of finished AI bubbles.
+// 18x18 hit area with a 14px icon centered.
+mimicryBubbleThreeDots: IconButton {
+	width: 18px;
+	height: 18px;
+	iconPosition: point(2px, 2px);
+	icon: icon {{ "mimicry/bubble_three_dots", windowSubTextFg }};
+	iconOver: icon {{ "mimicry/bubble_three_dots", windowFg }};
+	rippleAreaSize: 0px;
+}
+
+// -- Log message labels --
+mimicryBubbleUserRadius: 8px;
+
+mimicryTransparentButton: IconButton(defaultIconButton) {
+	icon: icon {{ "menu/affiliate_transparent", transparent }};
+	iconOver: icon {{ "menu/affiliate_transparent", transparent }};
+	iconPosition: point(-100px, -100px);
+	rippleAreaPosition: point(0px, 0px);
+	rippleAreaSize: 9999px;
+}
+
+mimicryLogUser: FlatLabel(defaultFlatLabel) {
+	style: TextStyle(defaultTextStyle) {
+		font: font(12px);
+	}
+	textFg: windowFg;
+	minWidth: 40px;
+}
+
+mimicryLogAssistant: FlatLabel(defaultFlatLabel) {
+	style: TextStyle(defaultTextStyle) {
+		font: font(12px);
+	}
+	textFg: mimicryAiTextFg;
+	minWidth: 40px;
+}
+
+mimicryPanelChatName: FlatLabel(defaultFlatLabel) {
+	style: TextStyle(defaultTextStyle) {
+		font: font(12px);
+	}
+	textFg: windowFg;
+	maxHeight: 16px;
+}
+
+mimicryLogThought: FlatLabel(defaultFlatLabel) {
+	style: TextStyle(defaultTextStyle) {
+		font: font(12px);
+	}
+	textFg: mimicryThoughtFg;
+	minWidth: 40px;
+}
+
+mimicryLogSystem: FlatLabel(defaultFlatLabel) {
+	style: TextStyle(defaultTextStyle) {
+		font: font(11px);
+	}
+	textFg: windowSubTextFg;
+	minWidth: 40px;
+}
+
+mimicryLogGrep: FlatLabel(defaultFlatLabel) {
+	style: TextStyle(defaultTextStyle) {
+		font: font(11px);
+	}
+	textFg: windowSubTextFg;
+	minWidth: 40px;
+}
+
+mimicryErrorBannerTitle: FlatLabel(defaultFlatLabel) {
+	style: TextStyle(defaultTextStyle) {
+		font: font(12px semibold);
+	}
+	textFg: windowSubTextFg;
+}
+mimicryErrorBannerDescription: FlatLabel(defaultFlatLabel) {
+	style: TextStyle(defaultTextStyle) {
+		font: font(11px);
+	}
+	textFg: windowFg;
+}
+mimicryErrorBannerPadding: margins(8px, 10px, 8px, 10px);
+mimicryErrorBannerTitleDescriptionSkip: 2px;
+mimicryErrorBannerHeightExtra: 20px;
+mimicryErrorBannerRadius: 6px;
+mimicryErrorBannerWarningIcon: icon {{ "levels/level_warning", windowSubTextFg }};
+mimicryErrorBannerIconSize: 14px;
+mimicryErrorBannerClose: IconButton(defaultIconButton) {
+	width: 12px;
+	height: 12px;
+	icon: icon {{ "simple_close", windowFg }};
+	iconOver: icon {{ "simple_close", windowSubTextFg }};
+	rippleAreaSize: 0px;
+}
+
+// -- Pending Action Widget --
+mimicryActionPadding: 10px;
+mimicryActionRadius: 10px;
+mimicryActionSpacing: 5px;
+
+mimicryActionHeader: FlatLabel(defaultFlatLabel) {
+	style: TextStyle(defaultTextStyle) {
+		font: font(12px semibold);
+	}
+	textFg: windowFg;
+}
+
+mimicryActionTarget: FlatLabel(defaultFlatLabel) {
+	style: TextStyle(defaultTextStyle) {
+		font: font(11px semibold);
+	}
+	textFg: windowSubTextFg;
+}
+
+mimicryActionPreview: FlatLabel(defaultFlatLabel) {
+	style: TextStyle(defaultTextStyle) {
+		font: font(11px);
+	}
+	textFg: windowFg;
+	minWidth: 40px;
+}
+
+mimicryActionButtonHeight: 20px;
+
+mimicryActionSubmit: RoundButton(defaultActiveButton) {
+	height: 26px;
+	textFg: windowFg;
+	textFgOver: windowFg;
+	textBg: windowBg;
+	textBgOver: windowBg;
+	style: TextStyle(defaultTextStyle) {
+		font: font(12px semibold);
+	}
+	textTop: 4px;
+	padding: margins(10px, 0px, 10px, 0px);
+}
+
+mimicryActionCancel: RoundButton(defaultActiveButton) {
+	height: 26px;
+	textFg: windowFg;
+	textFgOver: windowFg;
+	textBg: windowBg;
+	textBgOver: windowBg;
+	style: TextStyle(defaultTextStyle) {
+		font: font(12px);
+	}
+	textTop: 4px;
+	padding: margins(10px, 0px, 10px, 0px);
+}
+
+mimicryActionModeLabel: FlatLabel(defaultFlatLabel) {
+	style: TextStyle(defaultTextStyle) {
+		font: font(11px);
+	}
+	textFg: windowSubTextFg;
+}
+
+mimicryActionModeArrow: IconButton {
+	width: 20px;
+	height: 20px;
+	iconPosition: point(0px, 0px);
+	icon: icon {{ "mimicry/dropdown_chevron", windowSubTextFg }};
+	iconOver: icon {{ "mimicry/dropdown_chevron", windowActiveTextFg }};
+	rippleAreaSize: 0px;
+}
+
+mimicryActionSentLabel: FlatLabel(defaultFlatLabel) {
+	style: TextStyle(defaultTextStyle) {
+		font: font(11px);
+	}
+	textFg: windowSubTextFg;
+}
+
+// -- Background job badge on menu button --
+mimicryBadgeSize: 16px;
+mimicryBadgeFont: font(9px semibold);
+mimicryBadgeOutline: windowSubTextFg;
+mimicryBadgeGreenBg: mimicryBadgeGreen;
+mimicryBadgeYellowBg: mimicryBadgeYellow;
+mimicryBadgeRedBg: mimicryBadgeRed;
+mimicryBadgeTextFg: mimicryBadgeText;
+mimicryPanelDotSize: 8px;
+
+// -- In-app notification banner --

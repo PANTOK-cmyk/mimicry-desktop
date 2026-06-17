@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Mimicry / input_stop (circle with square cutout)</title>
+    <g id="Mimicry-/-input_stop" stroke="none" fill="none">
+        <path d="M 12 2 C 6.48 2 2 6.48 2 12 C 2 17.52 6.48 22 12 22 C 17.52 22 22 17.52 22 12 C 22 6.48 17.52 2 12 2 Z M 9 9 L 15 9 L 15 15 L 9 15 Z" fill="#FFFFFF" fill-rule="evenodd"/>
+    </g>
+</svg>

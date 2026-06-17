@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>Icon / Menu / sparkles</title>
+    <g id="Icon-/-Menu-/-sparkles" stroke="none" fill="none" fill-rule="nonzero">
+        <path d="M12,3 L12.8,5.5 L15.5,6 L12.8,6.5 L12,9 L11.2,6.5 L8.5,6 L11.2,5.5 L12,3 Z" fill="#FFFFFF"/>
+        <path d="M6,11 L6.5,12.5 L8,13 L6.5,13.5 L6,15 L5.5,13.5 L4,13 L5.5,12.5 L6,11 Z" fill="#FFFFFF"/>
+        <path d="M18,11 L18.5,12.5 L20,13 L18.5,13.5 L18,15 L17.5,13.5 L16,13 L17.5,12.5 L18,11 Z" fill="#FFFFFF"/>
+        <path d="M12,15 L12.6,17 L15,17.5 L12.6,18 L12,20 L11.4,18 L9,17.5 L11.4,17 L12,15 Z" fill="#FFFFFF"/>
+    </g>
+</svg>
